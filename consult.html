@@ -155,7 +155,8 @@ button.add:hover{background:var(--tile)}
         <legend>About you</legend>
         <div class="row">
           <div class="field"><label class="l" for="pname">Parent/guardian name <span class="req">*</span></label><input type="text" id="pname" name="parentName" autocomplete="name" required></div>
-          <div class="field"><label class="l" for="rel">Relationship to student</label><input type="text" id="rel" name="relationship" placeholder="Mother, father, guardian…"></div>
+          <div class="field"><label class="l" for="rel">Relationship to student <span class="req">*</span></label><select id="rel" name="relationship" data-other="relOther"><option value="">Choose…</option><option>Mother</option><option>Father</option><option>Stepparent</option><option>Grandparent</option><option>Legal guardian</option><option>Other</option></select>
+            <input type="text" id="relOther" placeholder="Please describe" style="display:none;margin-top:.5rem" aria-label="Relationship, other"></div>
         </div>
         <div class="row">
           <div class="field"><label class="l" for="email">Email <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
@@ -169,7 +170,8 @@ button.add:hover{background:var(--tile)}
         <legend>Second parent/guardian <span style="font-weight:400;font-size:1rem">(optional)</span></legend>
         <div class="row">
           <div class="field"><label class="l" for="p2name">Name</label><input type="text" id="p2name" name="parent2Name"></div>
-          <div class="field"><label class="l" for="p2rel">Relationship to student</label><input type="text" id="p2rel" name="parent2Relationship"></div>
+          <div class="field"><label class="l" for="p2rel">Relationship to student</label><select id="p2rel" name="parent2Relationship" data-other="p2relOther"><option value="">Choose…</option><option>Mother</option><option>Father</option><option>Stepparent</option><option>Grandparent</option><option>Legal guardian</option><option>Other</option></select>
+            <input type="text" id="p2relOther" placeholder="Please describe" style="display:none;margin-top:.5rem" aria-label="Second parent relationship, other"></div>
         </div>
         <div class="row">
           <div class="field"><label class="l" for="p2email">Email</label><input type="email" id="p2email" name="parent2Email"></div>
@@ -240,6 +242,14 @@ multi.addEventListener('change', function(){
   if (multi.checked && box.querySelectorAll('.student').length === 1) addStudent().querySelector('input').focus();
   if (!multi.checked) box.querySelectorAll('.student').forEach(function(el,i){ if (i) el.remove(); }), renumber();
 });
+document.querySelectorAll('select[data-other]').forEach(function(sel){
+  var o = document.getElementById(sel.getAttribute('data-other'));
+  sel.addEventListener('change', function(){ var on = sel.value === 'Other'; o.style.display = on ? '' : 'none'; if (on) o.focus(); else o.value = ''; });
+});
+function relValue(sel){
+  var o = document.getElementById(sel.getAttribute('data-other')), t = o.value.trim();
+  return sel.value === 'Other' && t ? 'Other: ' + t : sel.value;
+}
 addBtn.addEventListener('click', function(){ addStudent().querySelector('input').focus(); });
 
 // Web app URL of the Google Apps Script that saves requests to the Sheet and emails them.
@@ -251,11 +261,15 @@ form.addEventListener('submit', function(e){
   var d = new FormData(form);
   if (d.get('website')) return;
   if (!form.parentName.value.trim()) return fail('Please enter the parent or guardian name.');
+  if (!form.relationship.value) return fail('Please choose your relationship to the student.');
+  if (form.relationship.value === 'Other' && !document.getElementById('relOther').value.trim()) return fail('Please describe your relationship to the student.');
   if (!/^\S+@\S+\.\S+$/.test(form.email.value)) return fail('Please enter a valid email address.');
   if (form.phone.value.replace(/\D/g,'').length < 10) return fail('Please enter a phone number with area code.');
   if (form.parent2Email.value && !/^\S+@\S+\.\S+$/.test(form.parent2Email.value)) return fail('The second parent’s email address doesn’t look right.');
   var blocks = box.querySelectorAll('.student'), body = new URLSearchParams();
   ['formType','parentName','relationship','email','phone','contactPreference','parent2Name','parent2Relationship','parent2Email','parent2Phone','availability','referral','consultPolicyAck'].forEach(function(k){ if (d.get(k)) body.append(k, d.get(k)); });
+  body.set('relationship', relValue(form.relationship));
+  if (form.parent2Relationship.value) body.set('parent2Relationship', relValue(form.parent2Relationship));
   for (var i = 0; i < blocks.length; i++) {
     var b = blocks[i], n = i + 1, label = blocks.length > 1 ? 'Student ' + n : 'The student';
     var first = b.querySelector('[data-k=firstName]').value.trim(), grade = b.querySelector('[data-k=grade]').value;
