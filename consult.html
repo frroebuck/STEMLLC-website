@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Consultation – STEM Striving To Engage Minds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#12306B; --sky:#8AB4DA; --blue:#2F6FF0; --mist:#D3DBF1; --white:#fff;
+  --bg:#F3F7FC; --surface:#fff; --text:#12306B; --muted:#44598A; --line:#C9D6EA; --tile:#E4ECF8;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0B1B3D;--surface:#12285A;--text:#E8EEFA;--muted:#A9B9DB;--line:#2A4682;--tile:#17306A;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0B1B3D;--surface:#12285A;--text:#E8EEFA;--muted:#A9B9DB;--line:#2A4682;--tile:#17306A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:1.0625rem;line-height:1.6}
+h1,h2,h3{font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;line-height:1.15;margin:0;font-weight:600}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+header.top{background:#BFD8F0;color:var(--navy)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.9rem;padding-bottom:.9rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.35rem}
+.brand img{width:44px;height:44px;border-radius:50%}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;color:var(--navy)}
+nav a:hover{color:var(--blue);text-decoration:underline}
+.hero{background:#BFD8F0;color:var(--navy);padding:3rem 0 4.5rem;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700}
+.hero p{color:#2A4478;max-width:34rem;margin:1.2rem 0 2rem;font-size:1.15rem}
+.btn{display:inline-block;background:var(--blue);color:var(--white);padding:.85rem 1.6rem;border-radius:999px;font-weight:700;text-decoration:none;font-family:'Fredoka',sans-serif;font-size:1.05rem;border:2px solid var(--blue)}
+.btn:hover{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.btn.ghost{background:transparent;border-color:var(--navy);color:var(--navy);margin-left:.6rem}
+.badge{position:relative;justify-self:center;width:min(100%,24rem);aspect-ratio:1}
+.badge::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:#fff;opacity:.55}
+.badge img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+section{padding:4.5rem 0}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:.6rem}
+.lead{color:var(--muted);max-width:38rem;margin:0 0 2.5rem}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.tile{background:var(--tile);border-radius:1.25rem;padding:1.5rem 1.3rem 1.6rem;min-height:15rem;display:flex;flex-direction:column;justify-content:space-between}
+.tile .big{font-family:'Fredoka',sans-serif;font-weight:700;font-size:3.4rem;line-height:1;color:var(--blue)}
+.tile:nth-child(2) .big{color:var(--sky)}
+.tile:nth-child(3) .big{color:var(--blue)}
+.tile:nth-child(4) .big{color:var(--sky)}
+.tile h3{font-size:1.3rem;margin-bottom:.3rem}
+.tile p{margin:0;color:var(--muted);font-size:.98rem}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.group{background:var(--surface);border:2px dashed var(--sky);border-radius:1.25rem;padding:1.5rem 1.4rem}
+.group h3{font-size:1.3rem;margin:.9rem 0 .4rem}
+.group p{margin:0;color:var(--muted)}
+.soon{display:inline-block;background:var(--blue);color:var(--white);padding:.2rem .75rem;border-radius:999px;font-size:.85rem;font-weight:700}
+@media (max-width:860px){.groups{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;border-top:4px solid var(--blue);padding-top:1rem}
+.steps li::before{content:counter(s);font-family:'Fredoka',sans-serif;font-weight:700;font-size:2rem;color:var(--blue);display:block;line-height:1;margin-bottom:.5rem}
+.steps h3{font-size:1.25rem;margin-bottom:.4rem}
+.steps p{margin:0;color:var(--muted)}
+.about{background:var(--surface);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}
+.about blockquote{margin:0;font-family:'Fredoka',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;line-height:1.2;color:var(--blue)}
+.about p{color:var(--muted);margin:0 0 1rem;max-width:38rem}
+.contact{background:var(--sky);color:var(--navy);text-align:center}
+.contact h2{color:var(--navy)}
+.contact p{max-width:32rem;margin:0 auto 1.8rem}
+.contact .btn{background:var(--navy);border-color:var(--navy)}
+.contact .btn:hover{background:var(--white);color:var(--navy);border-color:var(--white)}
+footer{background:var(--navy);color:var(--mist);padding:1.8rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:860px){
+  .hero .wrap,.about .wrap{grid-template-columns:1fr}
+  .badge{width:min(80%,18rem);order:-1}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .btn.ghost{margin:.8rem 0 0}
+}
+@media (max-width:480px){.tiles{grid-template-columns:1fr}.tile{min-height:0;gap:1rem}}
+
+.formhero{background:#BFD8F0;color:var(--navy);padding:2.5rem 0 3.5rem}
+.formhero h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:700}
+.formhero p{color:#2A4478;max-width:40rem;margin:1rem 0 0;font-size:1.12rem}
+.formwrap{max-width:46rem;margin:-2rem auto 0;padding:0 1.5rem 4rem;position:relative}
+form.card{background:var(--surface);border:1px solid var(--line);border-radius:1.5rem;padding:2rem 1.8rem;box-shadow:0 8px 28px rgba(18,48,107,.08)}
+fieldset{border:0;margin:0 0 2rem;padding:0}
+legend{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.35rem;color:var(--navy);padding:0;margin-bottom:.9rem;border-bottom:3px solid var(--sky);display:inline-block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{margin-bottom:1rem}
+label.l,.field>span.l{display:block;font-weight:700;margin-bottom:.3rem}
+.req{color:var(--blue)}
+.hint{display:block;color:var(--muted);font-size:.92rem;margin-top:.2rem}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:.8rem;padding:.7rem .85rem}
+textarea{min-height:6.5rem;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(47,111,240,.2)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.check{display:flex;gap:.6rem;align-items:flex-start;background:var(--bg);border:2px solid var(--line);border-radius:.8rem;padding:.6rem .8rem;cursor:pointer}
+.check input{margin-top:.3rem;width:1.1rem;height:1.1rem;accent-color:var(--blue)}
+.check:has(input:checked){border-color:var(--blue);background:var(--tile)}
+button.btn{cursor:pointer;width:100%;font-size:1.15rem;padding:1rem}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.note{color:var(--muted);font-size:.92rem;margin:1rem 0 0;text-align:center}
+.done{display:none;text-align:center;padding:2.5rem 1rem}
+.done h2{color:var(--blue)}
+.err{display:none;background:#FDECEC;color:#8A1C1C;border-radius:.8rem;padding:.8rem 1rem;margin-bottom:1rem;font-weight:600}
+
+.policy{background:var(--tile);border-left:6px solid var(--blue);border-radius:.9rem;padding:1rem 1.2rem;margin-bottom:1.8rem}
+.policy strong{font-family:'Fredoka',sans-serif;font-size:1.1rem}
+.policy p{margin:.3rem 0 0;color:var(--muted)}
+.student{background:var(--bg);border:2px solid var(--line);border-radius:1.1rem;padding:1.1rem 1.1rem .4rem;margin-bottom:1rem}
+.sh{display:flex;justify-content:space-between;align-items:center;font-size:1.15rem;margin-bottom:.8rem;color:var(--blue)}
+.student input[type=text],.student select,.student textarea{background:var(--surface)}
+.check{background:var(--surface)}
+.link{background:none;border:0;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
+button.add{background:transparent;color:var(--blue);border:2px dashed var(--blue);border-radius:999px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;padding:.7rem 1.4rem;cursor:pointer;margin-bottom:1.2rem}
+button.add:hover{background:var(--tile)}
+.ack{margin:0 0 1.4rem}
+@media (max-width:640px){.row,.checks{grid-template-columns:1fr}form.card{padding:1.5rem 1.1rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.png" alt="">STEM</a>
+    <nav aria-label="Main">
+      <a href="index.html#subjects">Subjects</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="formhero"><div class="wrap">
+    <h1>Request a free consultation</h1>
+    <p>Tell us a little about your student. We’ll reach out to talk about goals, answer your questions, and find a schedule that works. There’s no commitment.</p>
+  </div></div>
+
+  <div class="formwrap">
+    <form class="card" id="consult" novalidate>
+      <div class="err" id="err" role="alert"></div>
+      <div class="policy"><strong>One free consultation per family</strong>
+        <p>The free consultation covers your whole family, so please list every student you’d like to talk about below. Students added after the consultation begin with a regular first session.</p></div>
+
+      <input type="hidden" name="formType" value="Consultation">
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <fieldset>
+        <legend>About you</legend>
+        <div class="row">
+          <div class="field"><label class="l" for="pname">Parent/guardian name <span class="req">*</span></label><input type="text" id="pname" name="parentName" autocomplete="name" required></div>
+          <div class="field"><label class="l" for="rel">Relationship to student</label><input type="text" id="rel" name="relationship" placeholder="Mother, father, guardian…"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label class="l" for="email">Email <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
+          <div class="field"><label class="l" for="phone">Phone <span class="req">*</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label class="l" for="contactpref">Best way to reach you</label>
+          <select id="contactpref" name="contactPreference"><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Second parent/guardian <span style="font-weight:400;font-size:1rem">(optional)</span></legend>
+        <div class="row">
+          <div class="field"><label class="l" for="p2name">Name</label><input type="text" id="p2name" name="parent2Name"></div>
+          <div class="field"><label class="l" for="p2rel">Relationship to student</label><input type="text" id="p2rel" name="parent2Relationship"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label class="l" for="p2email">Email</label><input type="email" id="p2email" name="parent2Email"></div>
+          <div class="field"><label class="l" for="p2phone">Phone</label><input type="tel" id="p2phone" name="parent2Phone"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your student</legend>
+        <div id="students"></div>
+        <label class="check" style="margin-bottom:1rem"><input type="checkbox" id="multi"> I’d like to include more than one student in this consultation</label>
+        <button type="button" class="add" id="addStudent" style="display:none">+ Add another student</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Scheduling</legend>
+        <div class="field"><label class="l" for="avail">Days and times that usually work</label>
+          <textarea id="avail" name="availability" placeholder="For example: weekdays after 4 pm, Saturday mornings"></textarea></div>
+        <div class="field"><label class="l" for="heard">How did you hear about us?</label><input type="text" id="heard" name="referral"></div>
+      </fieldset>
+
+      <label class="check ack"><input type="checkbox" id="ack" name="consultPolicyAck" value="Yes"> <span>I understand the free consultation is one per family and covers the students listed above. Students added later begin with a regular first session. <span class="req">*</span></span></label>
+
+      <button class="btn" type="submit" id="go">Send my request</button>
+      <p class="note">We use your details only to respond to your request. Please don’t include medical information on this form.</p>
+    </form>
+
+    <div class="card done" id="done" role="status" style="background:var(--surface);border:1px solid var(--line);border-radius:1.5rem">
+      <h2>Thank you!</h2>
+      <p>We received your request and will be in touch soon. A copy of your answers is on its way to our inbox.</p>
+      <a class="btn" href="index.html">Back to home</a>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><span>© 2026 Striving To Engage Minds</span><span>Investing in Future Excellence</span></div></footer>
+
+<script>
+var form = document.getElementById('consult'), err = document.getElementById('err'),
+    box = document.getElementById('students'), multi = document.getElementById('multi'), addBtn = document.getElementById('addStudent');
+var SUBJECTS = ['Math','Science','Writing','Research skills','Study group (coming soon)','Homeschool group (coming soon)'];
+var GRADES = ['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th','11th','12th','College','Homeschool, mixed grades'];
+var uid = 0;
+function addStudent(){
+  var id = ++uid, d = document.createElement('div'); d.className = 'student';
+  d.innerHTML =
+    '<h3 class="sh"><span class="num"></span><button type="button" class="link rm">Remove</button></h3>' +
+    '<div class="row"><div class="field"><label class="l" for="f'+id+'">First name <span class="req">*</span></label><input type="text" id="f'+id+'" data-k="firstName"></div>' +
+    '<div class="field"><label class="l" for="l'+id+'">Last name</label><input type="text" id="l'+id+'" data-k="lastName"></div></div>' +
+    '<div class="row"><div class="field"><label class="l" for="g'+id+'">Current grade <span class="req">*</span></label><select id="g'+id+'" data-k="grade"><option value="">Choose…</option>' +
+      GRADES.map(function(g){return '<option>'+g+'</option>';}).join('') + '</select></div>' +
+    '<div class="field"><label class="l" for="s'+id+'">School</label><input type="text" id="s'+id+'" data-k="school"></div></div>' +
+    '<div class="field"><span class="l">Subjects <span class="req">*</span></span><div class="checks" role="group">' +
+      SUBJECTS.map(function(x){return '<label class="check"><input type="checkbox" data-k="subject" value="'+x+'"> '+x+'</label>';}).join('') + '</div></div>' +
+    '<div class="field"><label class="l" for="o'+id+'">Goals or concerns</label><textarea id="o'+id+'" data-k="goals" placeholder="Where is this student struggling, or what would you like them to gain?"></textarea></div>';
+  d.querySelector('.rm').addEventListener('click', function(){ d.remove(); renumber(); });
+  box.appendChild(d); renumber(); return d;
+}
+function renumber(){
+  var all = box.querySelectorAll('.student');
+  all.forEach(function(el,i){
+    el.querySelector('.num').textContent = all.length > 1 ? 'Student ' + (i+1) : 'About your student';
+    el.querySelector('.rm').style.display = i === 0 ? 'none' : '';
+  });
+}
+addStudent();
+multi.addEventListener('change', function(){
+  addBtn.style.display = multi.checked ? '' : 'none';
+  if (multi.checked && box.querySelectorAll('.student').length === 1) addStudent().querySelector('input').focus();
+  if (!multi.checked) box.querySelectorAll('.student').forEach(function(el,i){ if (i) el.remove(); }), renumber();
+});
+addBtn.addEventListener('click', function(){ addStudent().querySelector('input').focus(); });
+
+// Web app URL of the Google Apps Script that saves requests to the Sheet and emails them.
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjVaYQYdx6MhsGHEy5c_8A3fjoCBtWVQkHMcDv1XRUmBwRynG2jDcOPcV7e5a1vyqv/exec";
+
+function fail(m){err.textContent=m;err.style.display='block';err.scrollIntoView({behavior:'smooth',block:'center'});}
+form.addEventListener('submit', function(e){
+  e.preventDefault(); err.style.display='none';
+  var d = new FormData(form);
+  if (d.get('website')) return;
+  if (!form.parentName.value.trim()) return fail('Please enter the parent or guardian name.');
+  if (!/^\S+@\S+\.\S+$/.test(form.email.value)) return fail('Please enter a valid email address.');
+  if (form.phone.value.replace(/\D/g,'').length < 10) return fail('Please enter a phone number with area code.');
+  if (form.parent2Email.value && !/^\S+@\S+\.\S+$/.test(form.parent2Email.value)) return fail('The second parent’s email address doesn’t look right.');
+  var blocks = box.querySelectorAll('.student'), body = new URLSearchParams();
+  ['formType','parentName','relationship','email','phone','contactPreference','parent2Name','parent2Relationship','parent2Email','parent2Phone','availability','referral','consultPolicyAck'].forEach(function(k){ if (d.get(k)) body.append(k, d.get(k)); });
+  for (var i = 0; i < blocks.length; i++) {
+    var b = blocks[i], n = i + 1, label = blocks.length > 1 ? 'Student ' + n : 'The student';
+    var first = b.querySelector('[data-k=firstName]').value.trim(), grade = b.querySelector('[data-k=grade]').value;
+    var subs = [].map.call(b.querySelectorAll('[data-k=subject]:checked'), function(c){return c.value;});
+    if (!first || !grade) return fail(label + ': please add a first name and grade.');
+    if (!subs.length) return fail(label + ': please choose at least one subject.');
+    body.append('s'+n+'_firstName', first); body.append('s'+n+'_lastName', b.querySelector('[data-k=lastName]').value);
+    body.append('s'+n+'_grade', grade); body.append('s'+n+'_school', b.querySelector('[data-k=school]').value);
+    body.append('s'+n+'_subjects', subs.join(', ')); body.append('s'+n+'_goals', b.querySelector('[data-k=goals]').value);
+  }
+  body.append('studentCount', blocks.length);
+  if (!document.getElementById('ack').checked) return fail('Please confirm you understand the one-consultation-per-family policy.');
+  var btn = document.getElementById('go'); btn.disabled = true; btn.textContent = 'Sending…';
+  function ok(){form.style.display='none';document.getElementById('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+  if (SCRIPT_URL.indexOf('PASTE') === 0) { return ok(); }
+  fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', body: body})
+    .then(ok)
+    .catch(function(){btn.disabled=false;btn.textContent='Send my request';fail('Something went wrong. Please try again or email frroebuck@gmail.com.');});
+});
+</script>
+</body>
+</html>
