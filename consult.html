@@ -121,6 +121,10 @@ button.btn{cursor:pointer;width:100%;font-size:1.15rem;padding:1rem}
 button.add{background:transparent;color:var(--blue);border:2px dashed var(--blue);border-radius:999px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.05rem;padding:.7rem 1.4rem;cursor:pointer;margin-bottom:1.2rem}
 button.add:hover{background:var(--tile)}
 .ack{margin:0 0 1.4rem}
+.gnote{display:block;color:var(--muted);font-size:.82rem;font-weight:600}
+.check.off{opacity:.55;cursor:not-allowed;background:var(--tile)}
+.check.off input{cursor:not-allowed}
+.gmsg{display:none;color:var(--muted);font-size:.92rem;margin-top:.5rem}
 @media (max-width:640px){.row,.checks{grid-template-columns:1fr}form.card{padding:1.5rem 1.1rem}}
 </style>
 </head>
@@ -213,6 +217,7 @@ var form = document.getElementById('consult'), err = document.getElementById('er
     box = document.getElementById('students'), multi = document.getElementById('multi'), addBtn = document.getElementById('addStudent');
 var SUBJECTS = ['Math','Science','Writing','Research skills','Study group (coming soon)','Homeschool group (coming soon)'];
 var GRADES = ['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th','11th','12th','College','Homeschool, mixed grades'];
+var G6 = ['Writing','Research skills'];
 var uid = 0;
 function addStudent(){
   var id = ++uid, d = document.createElement('div'); d.className = 'student';
@@ -224,8 +229,17 @@ function addStudent(){
       GRADES.map(function(g){return '<option>'+g+'</option>';}).join('') + '</select></div>' +
     '<div class="field"><label class="l" for="s'+id+'">School</label><input type="text" id="s'+id+'" data-k="school"></div></div>' +
     '<div class="field"><span class="l">Subjects <span class="req">*</span></span><div class="checks" role="group">' +
-      SUBJECTS.map(function(x){return '<label class="check"><input type="checkbox" data-k="subject" value="'+x+'"> '+x+'</label>';}).join('') + '</div></div>' +
+      SUBJECTS.map(function(x){var r = G6.indexOf(x) > -1; return '<label class="check"'+(r?' data-g6="1"':'')+'><input type="checkbox" data-k="subject" value="'+x+'"> <span>'+x+(r?'<small class="gnote">Grades 6 and up</small>':'')+'</span></label>';}).join('') + '</div><p class="gmsg">Writing and Research skills are available for grades 6 and up.</p></div>' +
     '<div class="field"><label class="l" for="o'+id+'">Goals or concerns</label><textarea id="o'+id+'" data-k="goals" placeholder="Where is this student struggling, or what would you like them to gain?"></textarea></div>';
+  d.querySelector('[data-k=grade]').addEventListener('change', function(){
+    var i = GRADES.indexOf(this.value), young = i > -1 && i < 5, any = false;
+    d.querySelectorAll('[data-g6]').forEach(function(l){
+      var cb = l.querySelector('input');
+      if (young) { if (cb.checked) any = true; cb.checked = false; }
+      cb.disabled = young; l.classList.toggle('off', young);
+    });
+    var m = d.querySelector('.gmsg'); m.style.display = young ? 'block' : 'none';
+  });
   d.querySelector('.rm').addEventListener('click', function(){ d.remove(); renumber(); });
   box.appendChild(d); renumber(); return d;
 }
